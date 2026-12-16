@@ -1,0 +1,16 @@
+# Fichiers temporaires de Jupyter et de Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Fichiers système et réglages d'éditeur
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
