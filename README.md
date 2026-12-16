@@ -1,70 +1,56 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Biopics 1915–2014 : quelles vies raconte-t-on, et que rapportent-elles ?
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Équipe :** Imran (travail individuel) · Statistiques exploratoires · 16 et 17 décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+**Jeu de données :** `biopics`, films biographiques ([fiche](catalogue/biopics/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Qui les films biographiques choisissent-ils de raconter, et ces choix sont-ils liés à ce que les films rapportent ? Trois questions de départ :
+
+1. Les recettes en salles aux États-Unis d'un biopic varient-elles selon le type de personne racontée (sportif, musicien, criminel, écrivain…) ?
+2. Quelle part des personnes racontées sont des femmes ? Cette part a-t-elle augmenté entre 1915 et 2014, et dépend-elle du type de personne ?
+3. Les films britanniques et américains racontent-ils les mêmes types de personnes, et rapportent-ils autant au box-office américain ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Données de FiveThirtyEight compilées à partir d'IMDb (licence CC BY 4.0) : une ligne est une personne réelle racontée dans un biopic, donc un film qui raconte plusieurs vies occupe plusieurs lignes. **Aucune ligne n'a été retirée** : les 761 lignes (761 sujets) sont toutes gardées, et on en tire une table de **672 films** (un film = un titre et un réalisateur, à cause de quatre remakes), dont **383 avec une recette connue**.
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/Imranch4/stats-exploratoires-imran.git
+cd stats-exploratoires-imran
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*. Le notebook n'utilise que des chemins relatifs, s'exécute en une trentaine de secondes, et ses tirages au hasard sont reproductibles (graine fixée à 2026). Les figures ci-dessous sont enregistrées par le notebook dans `figures/`.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. **Les recettes varient selon le type de personne racontée, mais l'effet est limité et en partie dû à l'origine du film.** Parmi les 336 films à un seul sujet dont la recette est connue, la médiane des biopics de sportifs est de 17,9 M$, contre 1,2 M$ pour ceux d'écrivains. Une ANOVA sur le logarithme des recettes rejette l'égalité des types (p = 0,0044), mais le type n'explique que 6,5 % de la variance (η² = 0,065). Une partie de cet écart vient de l'origine du film, mais parmi les seuls films américains, les biopics d'écrivains restent loin derrière ceux de sportifs : 0,53 M$ de médiane (8 films) contre 18,4 M$ (37 films).
+2. **Environ une femme pour trois hommes, sans progrès en un siècle, mais avec de grands écarts selon le type.** Les femmes représentent 23,3 % des sujets (177 sur 761), entre 19,5 % et 25,3 % selon la période (khi-deux, p = 0,86). Leur part va de 2,2 % chez les militaires à 35,3 % dans les arts et le spectacle (khi-deux, p = 3,6 × 10⁻⁸, V de Cramér = 0,26).
+3. **Les films britanniques ne racontent pas les mêmes vies et rapportent beaucoup moins aux États-Unis.** Ils racontent trois fois plus d'écrivains que les films américains (14,4 % des sujets contre 4,9 %) et presque jamais de sportifs (1,4 % contre 13,1 %). Leur médiane de recettes est de 1,22 M$, contre 9,59 M$ pour les films américains. L'origine est donc une variable confondante du lien entre le type et les recettes.
 
-1. 
-2. 
-3. 
+![Nombre de biopics par décennie et part des femmes parmi les sujets, par période](figures/evolution_biopics_femmes.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+*Lecture :* le nombre de biopics a presque triplé entre les années 1950 (65 films) et les années 2000 (182 films). Pendant ce temps, la part des femmes parmi les sujets est restée entre 19,5 % et 25,3 %, autour de sa valeur globale de 23,3 %, et un khi-deux ne montre aucun lien entre la période et le sexe (p = 0,86) : les biopics sont devenus plus nombreux, pas plus féminins.
 
 ## Limites
 
-- 
-- 
+- **Un échantillon sélectionné, aux recettes souvent manquantes.** Les critères de sélection de FiveThirtyEight et le codage du type et du sexe ne sont pas documentés. Les recettes manquent pour 43 % des films, et pour 93 % des films sortis avant 1960 : les résultats sur les recettes décrivent surtout les films sortis depuis 1980.
+- **Une mesure partielle des recettes.** On ne connaît que le box-office américain, en dollars courants non corrigés de l'inflation, ce qui désavantage les films britanniques et rend fragiles les comparaisons entre époques.
+- **Des associations, pas des causes.** L'origine du film explique une partie du lien entre le type et les recettes, et d'autres variables absentes (budget, nombre de salles, vedettes, distributeur) peuvent jouer le même rôle. L'ANOVA ne dit pas quels types diffèrent deux à deux, et un test non significatif ne prouve pas l'absence de différence.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Travail individuel : toutes les parties du notebook (0 à 6) et ce README. L'aide d'un assistant IA est déclarée dans la section suivante.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé Claude, l'assistant IA d'Anthropic, pendant les deux jours du projet. Je lui ai demandé d'améliorer la qualité du code des graphiques et des visualisations, de me proposer des idées pour la partie « Aller plus loin », et de corriger les fautes dans la rédaction.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : FiveThirtyEight. *'Straight Outta Compton' Is The Rare Biopic Not About White Dudes*, données `biopics/biopics.csv`. https://github.com/fivethirtyeight/data. Licence CC BY 4.0. Version du cours : [catalogue/biopics](catalogue/biopics/FICHE.md), extraction du 15/12/2026.
