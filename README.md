@@ -1,6 +1,6 @@
 # Biopics 1915–2014 : quelles vies raconte-t-on, et que rapportent-elles ?
 
-**Équipe :** Imran (travail individuel) · Statistiques exploratoires · 16 et 17 décembre 2026
+**Équipe :** Imran Charkaoui · Statistiques exploratoires · 16 et 17 décembre 2026
 
 **Jeu de données :** `biopics`, films biographiques ([fiche](catalogue/biopics/FICHE.md))
 
