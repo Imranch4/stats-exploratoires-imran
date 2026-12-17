@@ -49,7 +49,7 @@ Travail individuel : toutes les parties du notebook (0 à 6) et ce README. L'aid
 
 ## Usage de l'IA
 
-J'ai utilisé Claude, l'assistant IA d'Anthropic, pendant les deux jours du projet. Je lui ai demandé d'améliorer la qualité du code des graphiques et des visualisations, de me proposer des idées pour la partie « Aller plus loin », et de corriger les fautes dans la rédaction.
+J'ai utilisé Claude, l'assistant IA d'Anthropic, pendant les deux jours du projet. Je lui ai demandé d'améliorer la qualité du code des graphiques et des visualisations, d'ajouter des commentaires pour faciliter la compréhension des graphiques et, enfin, de corriger les fautes d'orthographe et de rédaction dans mon travail.
 
 ## Sources
 
